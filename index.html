@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* LOADER STYLES */
+        body.preload {
+            overflow: hidden;
+        }
+
+        body.preload>*:not(.cyber-loader) {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .cyber-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            pointer-events: auto;
+            text-align: center;
+        }
+
+        .hexagon {
+            width: 30px;
+            height: 30px;
+            background: #8A2BE2;
+            display: inline-block;
+            margin: 0 5px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .hexagon:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .hexagon:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(0.9);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+                box-shadow: 0 0 15px #8A2BE2;
+            }
+        }
+
+        .cyber-text {
+            color: #8A2BE2;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(0, 255, 136, 0.2);
+            margin: 0 auto;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #8A2BE2;
+            transition: width 0.3s ease;
+        }
+
+        .status-text {
+            color: #8A2BE2;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        body.loaded>*:not(.cyber-loader) {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        body.loaded .cyber-loader {
+            display: none !important;
+        }
+    </style>
+</head>
+
+
+<body class="preload">
+    <!-- LOADER HTML - PLACE RIGHT AFTER BODY TAG -->
+    <div class="cyber-loader">
+        <div class="loader-content">
+            <div class="hexagon"></div>
+            <div class="hexagon"></div>
+            <div class="hexagon"></div>
+            <span class="cyber-text">STARTING SYSTEM (<span id="progress-percent">0</span>%)</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="binary-code">
+                <span>01001000 01100001 01100011 01101011 01101001 01101110 01100111 00100000 01011001 01101111
+                    01110101 01110010 00100000 01010011 01111001 01110011 01110100 01100101 01101101</span>
+            </div>
+            <div class="status-text" id="status-text">Starting soon ..</div>
+        </div>
+    </div>
+
+
+    <!-- 3D Background Canvas -->
+    <canvas id="3d-bg"></canvas>
+
+    <!-- Animated Cyber Background -->
+    <div id="cyber-bg">
+        <canvas id="matrix-canvas"></canvas>
+        <canvas id="particles-canvas"></canvas>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Vaibhav <span>Jain</span></a>
+            
+                
+<ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    
+    <li><a href="#contact">Contact</a></li>
+</ul>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Hi, I'm <span>Vaibhav</span></h1>
+            <h2>Bug Hunter</h2>
+            <p>securing networks, and ethical hacking.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">Contact</a>
+                <a href="vaibhavjain_latest.pdf" download="vaibhavjain_latest.pdf" class="btn btn-resume">
+                    <i class="fas fa-download"></i> My Resume
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About <span>Me</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I am a cybersecurity professional.
+                    </p>
+                    <p>With experience, I've worked on securing website, Bug bounties</p>
+
+                    
+                    <p>Secure a responsible career opportunity to fully utilize my training and
+skills, while making a significant contribution to the success of the
+company</p>
+                    <p>🔹 Why Cybersecurity?
+                        I believe in a secure digital future and strive to contribute through ethical hacking, research,
+                        and awareness. Always eager to learn, adapt, and take on new challenges in this ever-evolving
+                        field.
+
+                        📩 Let’s connect to discuss cybersecurity, open to collaboration, or opportunities!</p>
+
+                </div>
+                <div class="about-image">
+                    <img src="Vaibhav.png" alt="Your Image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Penetration Testing</h3>
+                </div>
+               
+                <div class="skill-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Web Security</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certs" class="section">
+        <div class="container">
+            <h2>My <span>Certifications</span></h2>
+            <div class="certs-grid">
+                <div class="cert-card" onclick="openModal('CAP.png')">
+                    <img src="CAP.png" alt="Certification">
+                    <h3>Certified AppSec Practitioner(CAP)</h3>
+                </div>
+                <div class="cert-card" onclick="openModal('CEH.png')">
+                    <img src="CEH.png" alt="Certification">
+                    <h3>Certified Ethical Hacker</h3>
+                </div>
+                
+
+
+            </div>
+        </div>
+        <!-- Certificate Viewer -->
+        <div id="cert-viewer" class="cert-viewer">
+            <div class="viewer-container">
+                <span class="close-viewer"></span>
+                <div class="cert-display">
+                    <img id="viewer-cert-image" src="" alt="Certificate">
+                </div>
+                <div class="cert-nav">
+                    <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>My <span>Projects</span></h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <p> Project will be there after update soon</p>
+                </div>
+                
+               
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact <span>Me</span></h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p><a href="mailto:vj.jain2704@gmail.com ?subject=Portfolio%20Inquiry"
+                                class="contact-link">vj.jain2704@gmail.com </a></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p><a href="tel:+91 8869088124" class="contact-link">+91 8750175312</a></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>India</p>
+                    </div>
+                </div>
+
+                <div class="cyber-form-container">
+                    <form id="cyber-contact-form" class="cyber-form"
+                        action="https://formsubmit.co/vj.jain2704@gmail.com " method="POST">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <div class="input-line">
+                                <input type="text" name="name" required>
+                                <div class="line"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <div class="input-line">
+                                <input type="email" name="email" required>
+                                <div class="line"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <div class="textarea-line">
+                                <textarea name="message" required></textarea>
+                                <div class="line"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="cyber-submit-btn">
+                            <span>Send Message</span>
+                            <div class="line"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 vaibhav. All Rights Reserved.</p>
+            <div class="social-links">
+                
+                <a href="https://www.linkedin.com/in/vaibhav-jain-aa5680254/"><i class="fab fa-linkedin"></i></a>
+                
+            </div>
+        </div>
+    </footer>
+    <!-- Certificate Modal -  -->
+    <div id="cert-modal" class="cert-modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modal-cert" alt="Certificate">
+        </div>
+        <div class="modal-nav">
+            <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="js/three.min.js"></script>
+    <script>
+        // Initialize loader
+        document.body.classList.add('preload');
+
+        // Get loader elements
+        const loader = document.querySelector('.cyber-loader');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        const statusText = document.getElementById('status-text');
+
+        // Loading stages
+        const loadingStages = [
+            { progress: 15, text: "Initializing..." },
+            { progress: 35, text: "Loading security modules..." },
+            { progress: 65, text: "Verifying..." },
+            { progress: 85, text: "setuping..." },
+            { progress: 100, text: "Access granted!" }
+        ];
+
+        // Update progress
+        function updateProgress(index = 0) {
+            if (index < loadingStages.length) {
+                const { progress, text } = loadingStages[index];
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = progress;
+                statusText.textContent = text;
+
+                setTimeout(() => updateProgress(index + 1), index === loadingStages.length - 1 ? 800 : 400);
+            }
+        }
+
+        // Start progress after short delay
+        setTimeout(updateProgress, 300);
+
+        // Handle completion
+        function completeLoading() {
+            progressFill.style.width = '100%';
+            progressPercent.textContent = '100';
+            statusText.textContent = 'Site ready!';
+
+            setTimeout(() => {
+                loader.style.opacity = '0';
+
+                setTimeout(() => {
+                    document.body.classList.remove('preload');
+                    document.body.classList.add('loaded');
+                    document.body.style.overflow = 'auto';
+                    loader.style.display = 'none';
+                }, 500);
+            }, 800);
+        }
+
+        // Use both load event and timeout fallback
+        window.addEventListener('load', completeLoading);
+        setTimeout(completeLoading, 8000); // 8 second max
+    </script>
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
